@@ -65,6 +65,9 @@ jobs:
             python sync_daily.py
           fi
 
+      - name: 同步精选专栏
+        run: python sync_selected.py
+
       - name: 安装依赖
         run: npm ci || npm install
 
