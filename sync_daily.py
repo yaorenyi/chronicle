@@ -15,6 +15,7 @@ AI HOT 日报 → Hexo 博客文章
 import argparse
 import json
 import os
+import gzip
 import re
 import subprocess
 import sys
@@ -22,9 +23,9 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-API_BASE = "https://aihot.virxact.com/api/v1"
+API_BASE = "https://aihot.news/api/v1"
 CANONICAL = "https://aihot.news/daily"
-UA = "aihot-skill/1.2.1 (+https://aihot.virxact.com/aihot-skill/)"
+UA = "aihot-skill/1.2.1 (+https://aihot.news/aihot-skill/)"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(ROOT, "source", "_posts")
@@ -100,10 +101,19 @@ SUMMARY_MAX = 110
 # ---------------------------------------------------------------- HTTP
 
 def fetch(path, timeout=20):
+    # AIHOT 接口自 2026-11 起只发压缩内容:不带 Accept-Encoding 会直接 406。
+    # urllib 默认不声明压缩,必须显式请求 gzip 并自行解压。
     req = urllib.request.Request(
-        API_BASE + path, headers={"User-Agent": UA, "Accept": "application/json"})
+        API_BASE + path, headers={
+            "User-Agent": UA,
+            "Accept": "application/json",
+            "Accept-Encoding": "gzip",
+        })
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        raw = resp.read()
+        if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+            raw = gzip.decompress(raw)
+        return json.loads(raw.decode("utf-8"))
 
 
 def fetch_daily(date_str):
