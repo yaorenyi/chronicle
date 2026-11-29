@@ -204,8 +204,8 @@ datetime_foramt:
 
 # ---------- 首页分类卡片 ----------
 categorie_card:
-  enable: false
-  len: 2
+  enable: true 
+  len: 3
   list:
 
 # ---------- 右下角按钮 ----------
