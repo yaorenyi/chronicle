@@ -98,6 +98,15 @@ about:
     </ul>
   privacy: 本网站内容全部来自公开网络信息，不收集访客个人数据。
 
+# ---------- 顶部导航 ----------
+top_bars:
+  - title: menu.home
+    url: /
+  - title: menu.archives
+    url: /archives/
+  - title: 精选
+    url: /selected/
+
 # ---------- 页脚 ----------
 footer:
   powered:
@@ -204,8 +213,8 @@ datetime_foramt:
 
 # ---------- 首页分类卡片 ----------
 categorie_card:
-  enable: true 
-  len: 3
+  enable: false
+  len: 2
   list:
 
 # ---------- 右下角按钮 ----------
