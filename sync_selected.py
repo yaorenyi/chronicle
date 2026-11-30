@@ -22,7 +22,8 @@ BJS = timezone(timedelta(hours=8))
 def fetch():
     # AIHOT 接口只发压缩内容，不带 Accept-Encoding 会 406
     req = urllib.request.Request(API, headers={
-        "User-Agent": "aihot-skill/1.2.1 (+https://aihot.news/aihot-skill/)",
+        # 程序化定时同步必须用 aihot-api UA;旧 aihot-skill/1.2.1 已退役,会被 410 拦截。
+        "User-Agent": "aihot-api/2.0.0",
         "Accept": "application/json",
         "Accept-Encoding": "gzip",
     })
