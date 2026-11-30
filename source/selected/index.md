@@ -1,6 +1,6 @@
 ---
 title: AI 精选
-date: 2026-11-29 09:00:00
+date: 2026-11-30 09:00:00
 permalink: /selected/
 comments: false
 description: "AI HOT 精选栏目镜像，收录最近 7 天的精选 AI 资讯，含推荐理由与 AI 评分。"
@@ -8,7 +8,7 @@ description: "AI HOT 精选栏目镜像，收录最近 7 天的精选 AI 资讯�
 
 > 本页镜像自 [AI HOT 精选](https://aihot.news/selected)，自动同步最近 7 天内容，每天更新。
 >
-> 共 69 条 · 7 天，按发布时间倒序。
+> 共 60 条 · 6 天，按发布时间倒序。
 
 ## 11 月 28 日（1 条）
 
@@ -550,7 +550,7 @@ Goodfire 与 NVIDIA、Arc Institute 合作开发 BioReason-Pro 2，以 Qwen3.5-9
 
 [阅读原文 →](https://aihot.news/items/uz9j9ukn8j60mwkeeaibmmctw)
 
-## 11 月 23 日（11 条）
+## 11 月 23 日（7 条）
 
 ### 23:04 · a16z 实测 11,307 次 Agent 购物流程，总结企业赢得 B2A 经济的五条方法
 
@@ -561,16 +561,6 @@ a16z 联合 The Prompting Company 测试 Grok Bot、Muse、Instinct、Dots 等�
 > **推荐理由**：基于 11,307 次 Agent 购物实测和 YipitData 消费数据，总结出商家被智能体选中的五条可操作规律。
 
 [阅读原文 →](https://aihot.news/items/qkxvs90ewfu3k430sdefndv56)
-
-### 23:04 · Trump 力挺黄仁勋回归 Nvidia，称美国政府无其不当行为的证据
-
-`23:04` · `TechCrunch：AI（RSS）` · 评分 83 · 分类 industry
-
-Trump 在 Truth Social 上表态支持 Nvidia 董事会复职黄仁勋为 CEO 兼总裁，称美国政府没有理由认为其回归构成国家安全风险。他称司法部长 Todd Blanche 已确认政府没有黄仁勋违法行为的证据，但 Blanche 本人尚未正式声明。
-
-> **推荐理由**：报道梳理了 Nvidia 董事会复职黄仁勋的决策链条与白宫表态之间的先后关系，读者可借此看到政治表态与调查程序的错位。
-
-[阅读原文 →](https://aihot.news/items/uop2ab4998l6dxugsgtg7w7rn)
 
 ### 22:46 · Wiz Research 披露 ARTEX 智能体攻击框架的真实云入侵案例
 
@@ -602,16 +592,6 @@ NVIDIA 于 11 月 23 日宣布黄仁勋即刻复任总裁、CEO 及董事会成�
 
 [阅读原文 →](https://aihot.news/items/d4hhqnlmrclsx7d6idtvq95wz)
 
-### 09:25 · Anthropic IPO 前三家机构如何重注押注
-
-`09:25` · `TechCrunch：AI（RSS）` · 评分 83 · 分类 industry
-
-TechCrunch 报道 Notable Capital、GIC 和 Baillie Gifford 在 Anthropic IPO 前的重仓投资逻辑。
-
-> **推荐理由**：报道还原了 Notable Capital、GIC 和 Baillie Gifford 在 Anthropic 上市前的投资决策过程，可了解机构在争议时点押注的依据。
-
-[阅读原文 →](https://aihot.news/items/dus34samsjrld1qopq65v54uq)
-
 ### 08:00 · Anthropic 推出 Claude Ship 测试版，自动完成 PR 审查、修复与审批
 
 `08:00` · `Claude：Blog（网页）` · 评分 73 · 分类 ai-products
@@ -621,26 +601,6 @@ Anthropic 发布 Claude Ship 测试版，由 Code Review（已正式可用）、
 > **推荐理由**：原文给出三个组件的分工、审批策略文件和计费细节，读者可据此评估如何把 PR 流程交给智能体托管。
 
 [阅读原文 →](https://aihot.news/items/t7jlbaldqf2zcliuva1sofoks)
-
-### 08:00 · OpenRouter 实测用 MCP 连接器让 Claude 生成图像并对比四款模型
-
-`08:00` · `OpenRouter：Announcements（RSS）` · 评分 76 · 分类 tip
-
-OpenRouter 发布教程演示如何通过 OpenRouter MCP 服务器（https://mcp.openrouter.ai/mcp）作为连接器让 Claude 调用图像模型生成真实图片，覆盖截至 2026 年 11 月 19 日的 74 款图像模型。
-
-> **推荐理由**：OpenRouter 实测演示了让 Claude 借 MCP 连接器调用图像模型的完整流程，并给出四款模型的价格与耗时对比。
-
-[阅读原文 →](https://aihot.news/items/jub44k9eeq0vdw8c37lcpbzwp)
-
-### 07:56 · 卡兹克分享 Claude、GPT、Gemini 三模型协同调度方法
-
-`07:56` · `公众号：数字生命卡兹克` · 评分 72 · 分类 tip
-
-自媒体作者卡兹克分享自己让 Claude、GPT 和 Gemini 协同工作的方法：把 Claude Opus 5.5 当总指挥负责沟通、拆解和验收，Gemini 4 Neon 当军师出方案和改界面文案，GPT 负责后端、算法、修 BUG 和代码审查。
-
-> **推荐理由**：作者以自己半个月的多模型使用实践为基础，给出按模型性格分工的调度结构和可复制的 CLAUDE.md 规则。
-
-[阅读原文 →](https://aihot.news/items/hz782dpcwhurj6584rtd13eaf)
 
 ### 07:00 · AISI 红队论文：攻击策略选择会让 LLM 监视器评估结果失真
 
@@ -661,55 +621,3 @@ Anthropic 研究团队对 58 家企业客户进行 66 次面对面访谈，分�
 > **推荐理由**：Anthropic 基于 58 家企业客户的 66 次访谈，梳理 AI 采用中的价值来源、雇佣影响和组织瓶颈，并给出围绕瓶颈重设岗位的可迁移做法。
 
 [阅读原文 →](https://aihot.news/items/gj8mzwrgqlkvim6xe382a35q2)
-
-## 11 月 22 日（5 条）
-
-### 19:25 · MiniCPM 8B 成为老挝国家模型，端侧小模型加速落地多国
-
-`19:25` · `X：面壁智能 OpenBMB (@OpenBMB)` · 评分 65 · 分类 industry
-
-面壁智能转发并认同 @xiaoanlab 对 MiniCPM 端侧落地的观察：截至 2026 年 11 月 MiniCPM 下载量超过 7000 万，其 8B 老挝国家模型接入老挝政府 G-Chat v2 通讯软件，老挝翻译在国际基准上超过 GPT-4o。马来西亚用 VoxCPM2 做语音交互，肯尼亚一家银行在其上运行端侧风控 Agent，开发者基于它推出离…
-
-> **推荐理由**：引用内容梳理了 MiniCPM 在老挝、马来西亚、肯尼亚等实际落地情况，读者可借此看小模型如何嵌入日常系统而非比拼参数量。
-
-[阅读原文 →](https://aihot.news/items/dr26culfdd1cb21w56i8iruts)
-
-### 19:15 · 用户实测用 MiniCPM5-2B 在 Mac 上本地跑通体检报告分析
-
-`19:15` · `X：面壁智能 OpenBMB (@OpenBMB)` · 评分 71 · 分类 opinion
-
-用户@cxjwin 分享在 Mac（M4 Pro、48GB）上用 Homebrew 装 llama.cpp 跑 minicpm5-2b、colima 起 Docker 本地运行开源项目 Mirobody 的实测：14 页 PDF 首次处理漏掉 3 页扫描版化验单，截图单独上传后 58 行化验数值逐项与原件对上，其中 20 行成功映射到 LOINC 标准编码，…
-
-> **推荐理由**：用户实测记录了本地跑通 Mirobody 的完整流程，也包括扫描页漏读、LOINC 编码对不上和 2B 模型答错的细节，可作本地部署健康数据工作流的参考。
-
-[阅读原文 →](https://aihot.news/items/g3vdho0vzm8rzriiz5grruy3m)
-
-### 19:08 · Lean 与 Mathlib 社区确认 Levent Alpöge 黎曼猜想证明正确
-
-`19:08` · `The Decoder：AI News（RSS）` · 评分 85 · 分类 industry
-
-Lean 与 Mathlib 社区发表声明，确认斯坦福数学家 Levent Alpöge 的黎曼猜想证明正确。Alpöge 于 2026 年 11 月 20 日以 1700 万行 Lean 代码发布该证明，数十人独立运行得到相同结果，且验证程序被设计为可证明不会接受有缺陷的证明。
-
-> **推荐理由**：社区正式确认与代码验证细节都写得很具体，读者可以了解这道数学难题如何以 Lean 形式被独立核验。
-
-[阅读原文 →](https://aihot.news/items/ikpixx0j7414se1f6lww2csek)
-
-### 17:35 · 菲尔兹奖得主梅纳德谈 Claude 合作证明黎曼猜想：相信证明正确，但需被理解才可能获认可
-
-`17:35` · `IT之家·人工智能` · 评分 85 · 分类 opinion
-
-2022 年菲尔兹奖得主、牛津大学数学教授詹姆斯·梅纳德（James Maynard）在采访中表示，他认为 Anthropic 数学家莱文特·阿尔珀格（Levent Alpöge）与 Claude 合作完成的黎曼猜想证明是正确的，依据是该证明已通过 Lean 库形式化验证并经独立核实，且阿尔珀格过往有可靠记录。
-
-> **推荐理由**：菲尔兹奖得主梅纳德对 AI 辅助黎曼猜想证明的判断，提醒读者形式化验证通过不等于数学界认可，理解证明思想才是关键。
-
-[阅读原文 →](https://aihot.news/items/p9h5xzsooms0foxeakoivy7qt)
-
-### 08:00 · OpenAI 提议以困惑度作为行业共享指标并公开内部预训练测量数据
-
-`08:00` · `OpenAI：官网动态（RSS · 排除企业/客户案例）` · 评分 63 · 分类 opinion
-
-OpenAI 撰文提议将 perplexity（交叉熵损失）确立为跨模型开发者比较和安全标准的共享指标，并公开其内部预训练测量数据。
-
-> **推荐理由**：OpenAI 公开自 GPT-3.5 以来的内部 log-perplexity 数据，并提出以困惑度作为跨实验室共享的安全限速指标。
-
-[阅读原文 →](https://aihot.news/items/r7kb35fpdwc1m2iqsmd310tdj)
