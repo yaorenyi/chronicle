@@ -9,6 +9,8 @@ import gzip
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -17,6 +19,11 @@ SOURCE = "https://aihot.news/selected"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "source", "selected", "index.md")
 BJS = timezone(timedelta(hours=8))
+
+# 上游 Cloudflare 偶发 522/524(源站超时)、5xx、429,重试即可恢复。
+# 406/410 是配置/退役类错误,重试无意义,直接抛出。
+RETRYABLE = {408, 429, 500, 502, 503, 504, 520, 521, 522, 524}
+MAX_RETRY = 4
 
 
 def fetch():
@@ -27,11 +34,22 @@ def fetch():
         "Accept": "application/json",
         "Accept-Encoding": "gzip",
     })
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = resp.read()
-        if resp.headers.get("Content-Encoding", "").lower() == "gzip":
-            raw = gzip.decompress(raw)
-        return json.loads(raw.decode("utf-8"))
+    for attempt in range(MAX_RETRY):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRYABLE or attempt == MAX_RETRY - 1:
+                raise
+            print("[!] 精选接口 HTTP %d,第 %d/%d 次重试…" % (e.code, attempt + 1, MAX_RETRY))
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            if attempt == MAX_RETRY - 1:
+                raise
+            print("[!] 精选接口网络错误(%s),第 %d/%d 次重试…" % (e, attempt + 1, MAX_RETRY))
+        time.sleep(2 ** attempt)  # 1s、2s、4s 退避
 
 
 def esc(s):
@@ -107,4 +125,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # 精选是附加专栏,拉取失败不应阻断整个日报站点的构建发布。
+    # 若已有旧页面则保留它(内容略旧但站点照常更新),仅本次跳过。
+    try:
+        main()
+    except Exception as e:
+        if os.path.exists(OUT):
+            print("[!] 精选同步失败(%s),保留上次页面,本次跳过" % e)
+        else:
+            raise  # 从没生成过,没有可保留的页面,仍报错
