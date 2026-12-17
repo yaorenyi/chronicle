@@ -19,6 +19,7 @@ import gzip
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -101,6 +102,12 @@ SUMMARY_MAX = 110
 
 # ---------------------------------------------------------------- HTTP
 
+# 上游 Cloudflare 偶发 522/524(源站超时)、5xx、429,重试即可恢复。
+# 406/410 是配置/退役类错误,重试无意义,交给 fetch_daily 的回退逻辑处理。
+RETRYABLE = {408, 429, 500, 502, 503, 504, 520, 521, 522, 524}
+MAX_RETRY = 4
+
+
 def fetch(path, timeout=20):
     # AIHOT 接口自 2026-11 起只发压缩内容:不带 Accept-Encoding 会直接 406。
     # urllib 默认不声明压缩,必须显式请求 gzip 并自行解压。
@@ -110,11 +117,22 @@ def fetch(path, timeout=20):
             "Accept": "application/json",
             "Accept-Encoding": "gzip",
         })
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
-        if resp.headers.get("Content-Encoding", "").lower() == "gzip":
-            raw = gzip.decompress(raw)
-        return json.loads(raw.decode("utf-8"))
+    for attempt in range(MAX_RETRY):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRYABLE or attempt == MAX_RETRY - 1:
+                raise
+            print("[!] %s HTTP %d,第 %d/%d 次重试…" % (path, e.code, attempt + 1, MAX_RETRY))
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            if attempt == MAX_RETRY - 1:
+                raise
+            print("[!] %s 网络错误(%s),第 %d/%d 次重试…" % (path, e, attempt + 1, MAX_RETRY))
+        time.sleep(2 ** attempt)  # 1s、2s、4s 退避
 
 
 def fetch_daily(date_str):
